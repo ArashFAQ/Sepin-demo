@@ -1,61 +1,55 @@
-<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8">
+<!doctype html>
+<html lang="fa" dir="rtl">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sepin | میز تأیید فروش</title>
+<title>ورود به Sepin</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f2f5f8;color:#182f42;font:15px/1.9 Tahoma,Arial}header{background:#102e41;color:white;padding:19px 6%}header,big,article,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}big{font-weight:bold;font-size:21px}i{background:#61d6bb;color:#10384a;padding:0 10px;border-radius:10px;font-style:normal}main{max-width:970px;margin:32px auto;padding:0 16px}article,section,dialog{background:white;border:1px solid #dfe6eb;border-radius:17px;padding:22px;margin-bottom:18px}small,p{color:#536a7c}header small{color:#a7eede}h1{font-size:25px;margin:0}h2{font-size:17px;margin:0}button,input,select{font:inherit;border:1px solid #cedae1;border-radius:10px;background:white;padding:7px 13px;color:inherit;max-width:100%}button{cursor:pointer}button:hover{filter:brightness(.93)}.primary{background:#087868;color:white;border:0}.back{background:#a14031;color:white;border:0}button:disabled{opacity:.45;cursor:default}em{font-style:normal;font-size:13px;border-radius:22px;padding:4px 12px;color:#865609;background:#fff2d6}.ok{background:#daf6ed;color:#056557}table{width:100%;text-align:right;border-collapse:collapse;margin:16px 0}td,th{padding:10px;border-bottom:1px solid #e6edf2}th{background:#f5f8fa;font-weight:400}dialog{margin:auto;max-width:min(420px,95vw);color:inherit}dialog::backdrop{background:#102e4188}.scroll{overflow:auto}#notice{color:#056557}article{margin-top:16px}footer{font-size:13px;color:#536a7c}
-
-@media(max-width:600px){
- body{font-size:14px}main{margin:18px auto;padding:0 10px}
- article,section{padding:14px}h1{font-size:21px}
- .line input,.line select{width:100%}article button{width:100%}
- td,th{padding:8px 4px}header{padding:14px}button,select,input{min-height:44px}
-}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(155deg,#102e41 32%,#16485a 32%,#eef4f7 32.2%);min-height:100svh;display:grid;place-items:center;padding:20px;font:15px/1.9 Tahoma,Arial;color:#17364b}
+main{width:min(100%,420px);background:white;border-radius:22px;box-shadow:0 15px 55px #102e4124;padding:clamp(20px,5vw,36px)}
+header{display:flex;align-items:center;gap:12px;font:bold 29px Arial;direction:ltr;justify-content:center}
+svg{background:#087868;border-radius:14px;padding:8px}
+h1{text-align:center;font-size:19px;margin:15px 0 22px}
+input,button{font:inherit;border:1px solid #bacbd5;border-radius:11px;padding:9px 13px;width:100%;margin:4px 0 14px;min-height:48px}
+input{direction:ltr;font-size:16px}
+button{cursor:pointer;background:#087868;color:white;border:0;font-weight:bold}
+button:hover{filter:brightness(.92)}
+aside{background:#edf8f6;padding:13px;border-radius:12px;font-size:14px}
+aside button{width:auto;margin:6px 0 0;background:white;color:#086456;border:1px solid #c5e1dc;padding:6px 11px}
+small{display:block;color:#546b7b;text-align:center;margin-top:12px}
+#err{color:#a03928;margin:0}
 </style>
-<header><big><i>✓</i> Sepin • حواله‌ فروش</big><small>نسخه آزمایشی ۰٫۱ • بدون اتصال به حسابداری</small></header>
-<main><div class="line"><h1>بررسی حواله‌ها</h1><select id="role" aria-label="نقش آزمایشی"><option>کارشناس مجاز (نمونه)</option><option>مشاهده‌گر (نمونه)</option></select></div>
-<p>داده‌ها نمونه‌اند. تغییرات فقط در همین مرورگر ذخیره می‌شوند.</p>
-<div class="line"><input type="search" id="search" placeholder="جستجوی شماره حواله" aria-label="شماره حواله"><select id="filter" aria-label="فیلتر وضعیت"><option value="">همه وضعیت‌ها</option><option value="0">ثبت شده</option><option value="1">تایید شده</option></select></div>
-<div role="status" id="notice"></div><div id="list"></div>
-<section><h2>سوابق عملیات آزمایشی</h2><div class="scroll"><table><thead><tr><th>حواله</th><th>تغییر وضعیت</th><th>کاربر</th><th>زمان محلی</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
-<footer>انتخاب نقش فقط برای آزمایش رابط کاربری است. این نسخه برای اطلاعات واقعی شرکت مناسب نیست.</footer></main>
-<dialog id="confirmBox"><h2 id="question"></h2><p>وضعیت همه ردیف‌های این حواله هم تغییر می‌کند و سابقه ثبت می‌شود.</p><div class="line"><button id="submit" class="primary">انجام عملیات</button><button id="cancel">انصراف</button></div></dialog>
+<main>
+<header><svg width="46" height="46" viewBox="0 0 30 30" fill="none" stroke="white" stroke-width="2.4" stroke-linecap="round"><rect x="4" y="2" width="22" height="26" rx="5"/><path d="M9 15l4 4 8-9"/></svg>Sepin</header>
+<h1>ورود به سامانه حواله فروش</h1>
+<form method="post" action="#" autocomplete="off">
+<label>نام کاربری<input name="username" required maxlength="64" autocomplete="off" autocapitalize="none"></label>
+<label>رمز عبور<input name="password" type="password" required maxlength="256" autocomplete="off"></label>
+<p id="err" role="alert"></p>
+<button>ورود به سامانه</button>
+</form>
+<aside>فقط از حساب‌های نمونه استفاده کنید. رمز واقعی وارد نکنید.
+<div><button id="staff">کارشناس مجاز</button> <button id="reader">مشاهده‌گر</button></div>
+<div>رمز مشترک نمونه <b dir="ltr">1234</b></div></aside>
 <script>
-const $=id=>document.getElementById(id), key='sepin.demo.v1', labels=['ثبت شده','تایید شده'], actions=['تأیید حواله','برگشت از تأیید'];
-const initial={orders:[{id:1,state:1,lines:[['کالای الف',12,1],['کالای ب',4,1]]},{id:2,state:0,lines:[['کالای ج',8,0]]}],logs:[]};
-function change(db,id,expected,authorized,time){
- const o=db.orders.find(x=>x.id===id);
- if(!authorized||!o||![0,1].includes(expected)||o.state!==expected||!o.lines.length||o.lines.some(l=>l[2]!==expected))throw Error('وضعیت یا دسترسی تغییر کرده است. صفحه را بازخوانی کنید.');
- const next=1-expected;
- o.state=next;for(const l of o.lines)l[2]=next;
- db.logs.unshift({id,from:expected,to:next,user:'کارشناس نمونه',time});
- return db;
+const form=document.querySelector('form');
+function fill(name){
+ form.elements.username.value=name;
+ form.elements.password.value='1234';
+ form.querySelector('button').focus();
 }
-let db=initial,pending;
-try{db=JSON.parse(localStorage.getItem(key))||initial}catch{$('notice').textContent='ذخیره‌سازی مرورگر در دسترس نیست.'}
-const fa=n=>String(n).replace(/[0-9]/g,x=>'۰۱۲۳۴۵۶۷۸۹'[x]);
-const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-function render(){
- const q=$('search').value.trim().replace(/[۰-۹]/g,x=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(x));
- const orders=db.orders.filter(o=>String(o.id).includes(q)&&(!$('filter').value||String(o.state)===$('filter').value));
- $('list').innerHTML=orders.map(o=>`<article><h2>حواله شماره ${esc(fa(o.id))}</h2><em class="${o.state?'ok':''}">${labels[o.state]}</em><table><tr><th>نام کالا</th><th>تعداد</th><th>وضعیت ردیف</th></tr>${o.lines.map(l=>`<tr><td>${esc(l[0])}</td><td>${esc(fa(l[1]))}</td><td>${labels[l[2]]}</td></tr>`).join('')}</table><small>${fa(o.lines.length)} ردیف کالا</small><button class="${o.state?'back':'primary'}" ${$('role').selectedIndex?'disabled':''}>${actions[o.state]}</button></article>`).join('')||'<p>حواله‌ای پیدا نشد.</p>';
- $('list').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>{
- const o=orders[i];pending=[o.id,o.state,db.logs.length];$('question').textContent=actions[o.state]+' برای شماره '+fa(o.id)+'؟';$('confirmBox').showModal();
- });
- $('historyRows').innerHTML=db.logs.map(l=>`<tr><td>${esc(fa(l.id))}</td><td>از «${labels[l.from]}» به «${labels[l.to]}»</td><td>${esc(l.user)}</td><td>${esc(l.time)}</td></tr>`).join('')||'<tr><td colspan="4">هنوز عملیاتی ثبت نشده است.</td></tr>';
-}
-$('submit').onclick=()=>{
- $('confirmBox').close();
- try{
- const [id,state,version]=pending;
- const copy=JSON.parse(localStorage.getItem(key)||JSON.stringify(initial));
- if(copy.logs.length!==version)throw Error('صفحه را بازخوانی کنید.');
- change(copy,id,state,$('role').selectedIndex===0,new Date().toLocaleString('fa-IR'));
- localStorage.setItem(key,JSON.stringify(copy));db=copy;
- $('notice').textContent='حواله '+fa(id)+' به وضعیت «'+labels[1-state]+'» تغییر کرد.';
- render();
- }catch(e){$('notice').textContent='عملیات ذخیره نشد. '+e.message}
+document.querySelector('#staff').onclick=()=>fill('demo');
+document.querySelector('#reader').onclick=()=>fill('viewer');
+form.onsubmit=e=>{
+ e.preventDefault();
+ const name=form.elements.username.value.trim();
+ if(!['demo','viewer'].includes(name)||form.elements.password.value!=='1234'){
+ document.querySelector('#err').textContent='حساب نمونه را انتخاب کنید و دوباره وارد شوید.';
+ return;
+ }
+ sessionStorage.setItem('sepinRole',name);
+ location.replace('orders.html');
 };
-$('cancel').onclick=()=>$('confirmBox').close();
-for(const id of ['role','filter','search'])$(id).oninput=render;
-render();
-</script></html>
+</script>
+<small>نسخه آزمایشی ۰٫۲ • بدون اتصال به حسابداری</small>
+</main></html>
